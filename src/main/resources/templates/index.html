@@ -12,20 +12,24 @@
 </head>
 <body>
 <h1>Elige tu película favorita</h1>
-
+<form th:action="@{/votar}" method="post">
 <table>
     <tr>
-        <td th:each="p, i : ${peliculas}">
-            <a th:href="@{/votar/{id}(id=${i.index})}">
+        <td th:each="p: ${peliculas}">
                 <img th:src="@{/img/{f}(f=${p.imagen})}" th:alt="${p.titulo}">
-            </a>
         </td>
     </tr>
     <tr>
-        <td th:each="p : ${peliculas}" class="votos">
-            ♡ <span th:text="${p.votos}">0</span>
+        <td th:each="p: ${peliculas}" class="votos">
+            ♡ <span th:text="${p.votos}">0</span> <input type="radio" name="id" th:id="'peli' + ${p.id}"
+                                                         th:value="${p.id}" required>
         </td>
     </tr>
 </table>
+    <input type="email" name="email" required>
+
+    <button type="submit">Votar</button>
+</form>
+
 </body>
 </html>

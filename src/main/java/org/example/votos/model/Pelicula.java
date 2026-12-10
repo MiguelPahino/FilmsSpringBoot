@@ -1,9 +1,22 @@
 package org.example.votos.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Pelicula {
-    private final String titulo;
-    private final String imagen;
-    private int votos;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String titulo;
+    private String imagen;
+    private int votos = 0;
+
+    public Pelicula() {}
 
     public Pelicula(String titulo, String imagen) {
         this.titulo = titulo;
@@ -11,15 +24,11 @@ public class Pelicula {
         this.votos = 0;
     }
 
-    public Pelicula(String titulo, String imagen, int votos) {
-        this.titulo = titulo;
-        this.imagen = imagen;
-        this.votos = votos;
-    }
-
     public void votar(){
         this.votos++;
     }
+
+    public Long getId() {return this.id;}
 
     public String getTitulo() {return this.titulo;}
 
